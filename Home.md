@@ -20,3 +20,5 @@ S@D是Services At Docker的缩写，意思是基于Docker的服务组件架构�
 # S@D说明
 
 [基于S@D技术构建的系统的架构说明](base_arch)
+
+[ServiceCall服务接口定义](servicecall_rules)
