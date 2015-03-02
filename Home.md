@@ -1,10 +1,8 @@
-Welcome to the S@D wiki!
-
 # 简述
 
 ## 什么是S@D
 
-S@D是Services At Docker的缩写，意思是基于Docker的服务组件架构。
+S@D是Services At Docker的缩写，意思是基于Docker的服务组件架构技术。
 
 ## S@D的目的
 
