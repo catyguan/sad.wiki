@@ -2,4 +2,4 @@
 
 架构图
 
-![架构图](../images/sad_sys_arch.png)
+![架构图](images/sad_sys_arch.png)
