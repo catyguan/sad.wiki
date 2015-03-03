@@ -10,6 +10,10 @@
 
 如：采用 http://api.myhost.com/$SNAME$/$MNAME$.php 调用test服务的hello方法接口，实际访问的URL为  http://api.myhost.com/test/hello.php
 
+## 数据类型处理
+
+二进制数据需要转换为HEX类型的字符串
+
 ## 请求协议
 
 使用HTTP 1.1 协议进行传输，并兼容HTTP协议的其它版本，使用POST方式请求。如果请求数据和上下文数据比较小的时候，也可以采用GET方法请求。
