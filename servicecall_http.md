@@ -6,9 +6,9 @@
 
 地址的API为具体的一个URL（字符串）
 
-在实际的使用过程中，可以采用占位符（_SNAME_, _MNAME_）定义通用的服务接口URL
+在实际的使用过程中，可以采用占位符（$SNAME$, $MNAME$）定义通用的服务接口URL
 
-如：采用 http://api.myhost.com/_SNAME_/_MNAME_.php 调用test服务的hello方法接口，实际访问的URL为  http://api.myhost.com/test/hello.php
+如：采用 http://api.myhost.com/$SNAME$/$MNAME$.php 调用test服务的hello方法接口，实际访问的URL为  http://api.myhost.com/test/hello.php
 
 ## 请求协议
 
