@@ -35,7 +35,7 @@ binary | 二进制数据 | 10 | o |
 {
   "Type" : "http",
   "API" : "http://api.myhost.com/test/hello.php",
-  "Context" : { }
+  "Option" : { }
 }
 ```
 
