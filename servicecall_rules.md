@@ -41,7 +41,7 @@ binary | 二进制数据 | 10 | o |
 
 * Type:string 表示服务接口的类型
 * API:string 表示服务接口的具体寻址方式，根据具体的类型有具体不同的字符串格式
-* Context:map 表示调用的时候在上下文额外附带的数据，可无
+* Option:map 表示调用的时候选项，可无
 
 ### 请求数据（Request）
 
