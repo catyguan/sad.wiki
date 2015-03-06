@@ -70,7 +70,8 @@ map&lt;var>类型，数据格式如下
 {
   "Status" : 200,
   "Message" : "OK",
-  "Result" : { }
+  "Result" : { },
+  "Context" : { }
 }
 ```
 
@@ -92,7 +93,7 @@ map&lt;var>类型，数据格式如下
 
 * Message为提示性质的消息，可无
 * Result为响应数据，可无
-* 应答数据格式会根据具体Context数据进行扩展
+* Context为应答上下文数据，可无
 
 ### 响应数据（Response）
 
