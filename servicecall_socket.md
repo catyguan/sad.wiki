@@ -138,10 +138,10 @@ Var : 类型长度都不定的数据
 4 - Float32
 5 - Float64
 6 - LenString
-9 - Map<String, Var>
-  [Map数量:Int][[Key:LenString][Value:Var]]...
 8 - List<Var>
   [List数量:Int][Value:Var]...
+9 - Map<String, Var>
+  [Map数量:Int][[Key:LenString][Value:Var]]...
 10 - Binary
   LenBytes
 ````
