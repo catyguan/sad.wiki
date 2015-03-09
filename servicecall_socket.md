@@ -188,13 +188,13 @@ MT_MESSAGE_ID : 0x01
 数据体：[FixInt32]
 
 MT_ANSWER : 0x06  
-体行，必须设置  
+头行，必须设置  
 应答的状态  
 数据体：[Status:FixInt8][Message:LenString]
 
 MT_DATA : 0x04  
 体行  
-响应数据。一行对应一个Result数据  
+响应数据。一行对应一个Response数据  
 数据体：[名称：LenString][数据:Var]
 
 MT_CONTEXT : 0x05  
