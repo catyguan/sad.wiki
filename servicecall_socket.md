@@ -14,9 +14,136 @@
 
 例如： tcp:127.0.0.1:8080:test:hello
 
-## 数据类型处理
+## SOCKET通信流数据说明
 
-二进制数据需要转换为HEX类型的字符串
+### 消息结构
+
+[行][行][行]...[结束行]
+
+### 行结构
+
+[1字节:行类型][3字节:数据大小,BigEndian][X字节:数据,X由'数据大小'决定]  
+例子：行类型为1，长度为1000  
+[1][0][3][232][0xAB]...x1000
+
+行最大的数据大小为 256 * 256 * 256 = 16777216 / 1024 / 1024 = 16M  
+当数据体大于16M的时候，可拆分多行进行传输（具体可阅读后续的相关章节）
+
+### 行类别
+头行  
+体行  
+结束行
+
+排列顺序：[头行] 0或多个, [体行] 0或多个, [结束行] 1个  
+头行必须在非头行之前，结束行必须是消息的最后一行，同一类别的行之间无顺序要求（业务有特别要求除外）
+
+结束行 = 行类型为0，数据大小为0的行  
+[0][0][0][0]
+
+## 基础数据编码说明
+
+Bool : 布尔值，1字节
+````
+0 false
+非0 true
+````
+
+UInt16,UInt32,UInt64 : 变长的无符号整型数据
+````
+编码：
+i := 0
+for v >= 0x80 {
+  buf[i] = byte(v) | 0x80
+  v >>= 7
+  i++
+}
+buf[i] = byte(v)
+return i + 1
+解码：
+var x uint64
+var s uint
+for i, b := range buf {
+  if b < 0x80 {
+    if i > 9 || i == 9 && b > 1 {
+      return 0, -(i + 1) // overflow
+    }
+    return x | uint64(b)<<s, i + 1
+  }
+  x |= uint64(b&0x7f) << s
+  s += 7
+}
+return 0, 0
+````
+
+Int32,Int64 : 变长的有符号整型数据
+````
+编码：
+uv := uint64(v) << 1
+if v < 0 {
+  uv = ^uv // 取反 ~uv
+}
+return UIntXEncoder(uv)
+解码：
+func UIntXDecoder(buf) {
+  
+ux, n := UIntXDecoder(buf)
+x := int64(ux >> 1)
+if ux&1 != 0 {
+	x = ^x // 取反 ~x
+}
+return x, n
+````
+
+FixInt16, FixInt32, FixInt64 : 定长的数据
+````
+编码顺序 BigEndian
+16为2个字节
+32为4个字节
+64为8个字节
+````
+
+Float32 : 定长的4字节浮点数据
+````
+根据IEEE 754格式转换为uint32然后FixUInt32编码
+````
+
+Float64 : 定长的8字节浮点数据
+````
+根据IEEE 754格式转换为uint64然后FixUInt64编码
+````
+
+Bytes : 二进制数据，不定长
+
+String : UTF8编码字符串，不定长
+
+LenBytes : 具有长度的二进制数据
+````
+[字节长度:Int][Bytes]
+````
+
+LenString : 具有长度的字符串
+````
+[字节长度:Int][String]
+````
+
+Var : 类型长度都不定的数据
+````
+[数据类型:1个字节][数据体]
+数据类型编号
+0 - Null
+1 - Bool
+2 - Int32
+3 - Int64
+4 - Float32
+5 - Float64
+6 - LenString
+9 - Map<String, Var>
+  [Map数量:Int][[Key:LenString][Value:Var]]...
+8 - List<Var>
+  [List数量:Int][Value:Var]...
+10 - Binary
+  LenBytes
+````
 
 ## 请求协议
 
