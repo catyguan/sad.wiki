@@ -94,9 +94,10 @@ if ux&1 != 0 {
 return x, n
 ````
 
-FixInt16, FixInt32, FixInt64 : 定长的数据
+FixInt8, FixInt16, FixInt32, FixInt64 : 定长的数据
 ````
 编码顺序 BigEndian
+8为1个字节
 16为2个字节
 32为4个字节
 64为8个字节
@@ -170,11 +171,36 @@ MT_DATA : 0x04
 请求数据。一行对应一个Request数据  
 数据体：[名称：LenString][数据:Var]
 
+MT_CONTEXT : 0x05  
+体行  
+上下文数据。一行对应一个Context数据  
+数据体：[名称：LenString][数据:Var]
+
 ## 响应协议
 
-应答使用标准的http协议返回，支持gzip压缩
+MT_END : 0x00  
+结束行，必须设置  
+无数据，为 [0][0][0][0]
 
-应答数据采用JSON格式进行编码，编码后通过http body方式返回
+MT_MESSAGE_ID : 0x01  
+头行，必须设置  
+应答的消息编号，基于Socket连接
+数据体：[FixInt32]
+
+MT_ANSWER : 0x06  
+体行，必须设置  
+应答的状态  
+数据体：[Status:FixInt8][Message:LenString]
+
+MT_DATA : 0x04  
+体行  
+响应数据。一行对应一个Result数据  
+数据体：[名称：LenString][数据:Var]
+
+MT_CONTEXT : 0x05  
+体行  
+应答上下文数据。一行对应一个Context数据  
+数据体：[名称：LenString][数据:Var]
 
 ## 回调请求协议
 
