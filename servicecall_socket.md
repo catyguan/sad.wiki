@@ -147,13 +147,28 @@ Var : 类型长度都不定的数据
 
 ## 请求协议
 
-使用HTTP 1.1 协议进行传输，并兼容HTTP协议的其它版本，使用POST方式请求。如果请求数据和上下文数据比较小的时候，也可以采用GET方法请求。
+MT_END : 0x00  
+结束行，必须设置  
+无数据，为 [0][0][0][0]
 
-请求数据通过名为q的参数进行传递，采用JSON格式进行编码
+MT_MESSAGE_ID : 0x01  
+头行，必须设置  
+基于Socket连接的消息编号，同一通信通道该编号按照通信次数增加  
+数据体：[FixInt32]
 
-上下文数据通过名为c的参数进行传递，采用JSON格式进行编码
+MT_REQUEST : 0x02  
+头行，必须设置  
+该消息为请求  
+无数据体，为 [2][0][0][0]
 
-content-type采用application/x-www-form-urlencoded编码
+MT_ADDRESS : 0x03  
+头行，必须设置  
+数据体：[服务名称:LenString][方法名称:LenString]
+
+MT_DATA : 0x04  
+体行  
+请求数据。一行对应一个Request数据  
+数据体：[名称：LenString][数据:Var]
 
 ## 响应协议
 
