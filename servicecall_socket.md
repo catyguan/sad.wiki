@@ -119,12 +119,12 @@ String : UTF8编码字符串，不定长
 
 LenBytes : 具有长度的二进制数据
 ````
-[字节长度:Int][Bytes]
+[字节长度:Int32][Bytes]
 ````
 
 LenString : 具有长度的字符串
 ````
-[字节长度:Int][String]
+[字节长度:Int32][String]
 ````
 
 Var : 类型长度都不定的数据
@@ -139,9 +139,9 @@ Var : 类型长度都不定的数据
 5 - Float64
 6 - LenString
 8 - List<Var>
-  [List数量:Int][Value:Var]...
+  [List数量:Int32][Value:Var]...
 9 - Map<String, Var>
-  [Map数量:Int][[Key:LenString][Value:Var]]...
+  [Map数量:Int32][[Key:LenString][Value:Var]]...
 10 - Binary
   LenBytes
 ````
