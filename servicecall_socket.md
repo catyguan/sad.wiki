@@ -2,13 +2,17 @@
 
 ## 服务接口的地址形式
 
-地址的Type为http
+地址的Type为socket
 
-地址的API为具体的一个URL（字符串）
+地址的API为具体的一个格式符号，格式如下
+[SOCKET类型]:[主机地址]:[端口]:[服务名称]:[方法名称]
 
-在实际的使用过程中，可以采用占位符（$SNAME$, $MNAME$）定义通用的服务接口URL
+* SOCKET类型 —— tcp, tcp4, tcp6, udp, udp4, udp6, unix
+* 主机地址 —— 形式可以为IP，域名或unix路径
+* 端口 —— unix类型，可以不设置
+* 在实际的使用过程中，可以采用占位符（$SNAME$, $MNAME$）定义通用的服务接口API
 
-如：采用 http://api.myhost.com/$SNAME$/$MNAME$.php 调用test服务的hello方法接口，实际访问的URL为  http://api.myhost.com/test/hello.php
+例如： tcp:127.0.0.1:8080:test:hello
 
 ## 数据类型处理
 
