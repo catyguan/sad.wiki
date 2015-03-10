@@ -52,7 +52,7 @@
 * 类型：string
 * 说明：异步调用响应模式
 
-> dopoll —— 当前请求轮询SeqId的请求状态
+> dopoll —— 当前请求轮询SeqId的请求状态  
 > poll —— 客户端轮询(缺省模式)  
 > push —— 服务端推送  
 > callback —— 服务端回调
