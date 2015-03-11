@@ -5,7 +5,9 @@
 地址的Type为socket
 
 地址的API为具体的一个格式符号，格式如下
+````
 [SOCKET类型]:[主机地址]:[端口]:[服务名称]:[方法名称]
+````
 
 * SOCKET类型 —— tcp, tcp4, tcp6, udp, udp4, udp6, unix
 * 主机地址 —— 形式可以为IP，域名或unix路径
