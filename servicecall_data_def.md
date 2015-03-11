@@ -77,4 +77,4 @@
 * 应用
 
 > 上下文 —— 指明异步回调的回调地址  
->> 把Answer结果数据设置到Request对应的属性上（Status，Message，Result）
+>> 把Answer结果数据设置到Request对应的属性上（Status，Message，Result，Context）
