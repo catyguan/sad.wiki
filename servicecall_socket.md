@@ -192,7 +192,7 @@ MT_MESSAGE_ID : 0x01
 MT_ANSWER : 0x06  
 头行，必须设置  
 应答的状态  
-数据体：[Status:FixInt8][Message:LenString]
+数据体：[Status:Int32][Message:LenString]
 
 MT_DATA : 0x04  
 体行  
