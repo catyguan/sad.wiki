@@ -77,5 +77,4 @@
 * 应用
 
 > 上下文 —— 指明异步回调的回调地址  
->> 错误情况的回调 —— 设置Status为错误码500，Message为错误信息  
->> 正常情况的回调 —— 设置Result为响应数据  
+>> 把Answer结果数据设置到Request对应的属性上（Status，Message，Result）
