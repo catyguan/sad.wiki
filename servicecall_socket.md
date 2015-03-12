@@ -237,7 +237,9 @@ MT_TRANSACTION : 0x08
 
 PING用于检测SOCKET的可用性。
 
-消息包只有2行：MT_PING和MT_END。可由双方发起，对端接收后发送PING应答
+消息包只有2行：MT_PING和MT_END。由客户端发起，服务端接收后发送PING应答
+
+服务端SOCKET一般不做主动发送，所以可采用超时关闭的方法保证SOCKET的可用性
 
 MT_PING : 0x09  
 头行  
