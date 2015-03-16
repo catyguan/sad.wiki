@@ -223,16 +223,6 @@ MT_MLINE : 0x07
 
 ## 通信控制协议
 
-### 事务支持
-
-开启事务的SOCKET不能被其他Client使用，直到事务关闭为止。
-
-消息包只有2行：MT_TRANSACTION和MT_END。一般由服务端发送。发送后不需要应答
-
-MT_TRANSACTION : 0x08  
-头行  
-数据体：[开启:Bool]  
-
 ### PING支持
 
 PING用于检测SOCKET的可用性。
