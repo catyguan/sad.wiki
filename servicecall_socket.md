@@ -235,4 +235,14 @@ MT_PING : 0x09
 头行  
 数据体：[是否应答:Bool]  
 
+### ServerPush通信
+
+ServerPush用于异步调用响应，会在一个调用中返回多个应答（客户端一个MessageId的消息包，有多个服务端对应MessageId的消息包）
+
+具体协议说明：
+* 客户端发送MessageId=M1的请求调用，并设置AsyncMode为callback
+* 服务端响应MessageId=M1,Status=202的应答
+* 服务端后续可继续主动发送MessageId=M1,Status=202的应答，期间需保持该连接一致
+* 服务端发送MessageId=M1,Status!=202的应答，结束ServerPush通信过程
+
 ## 具体案例
