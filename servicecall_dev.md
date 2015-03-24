@@ -50,3 +50,17 @@
 
 ### 异步场景
 
+##### 需求
+
+服务端接收请求后，异步处理（睡眠一定时间）后再响应客户端
+
+##### 接口协议
+
+参数: sleep:int=3  
+响应: Word:string
+
+##### 实现范例
+
+* [GoLang](servicecall_async_go)
+* [Java](servicecall_async_java)
+
