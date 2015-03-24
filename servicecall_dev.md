@@ -22,7 +22,8 @@
 
 ##### 实现范例
 
-[GoLang](servicecall_add_go) [Java](servicecall_add_java)
+* [GoLang](servicecall_add_go)
+* [Java](servicecall_add_java)
 
 ### 事务场景
 ### 异步场景
