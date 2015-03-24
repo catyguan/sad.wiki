@@ -70,6 +70,41 @@ if(rs != null) {
 }
 ````
 
+### push模式
+
+````java
+Client cl = ...
+Address addr = ...
+
+Request req = new Request();
+Context ctx = new Context();
+ctx.put(PropertyConst.ASYNC_MODE, "push");
+
+Answer answer = cl.invoke(addr, req, ctx);
+answer.checkError();
+if (!answer.isAsync()) {
+	System.err.println("must answer async");
+	return;
+}
+			
+Answer answer2 = cl.waitAnswer(addr, 5500)
+if(answer2==null) {
+	System.err.println("poll timeout");
+	return;			
+}
+			
+answer2.checkError();			
+if(!answer2.isDone()) {
+	System.err.println("Answer fail - "+answer2.getStatus());
+	return;
+}
+
+ValueMap rs = answer2.getResult();
+if(rs != null) {
+	System.out.println("Result === "+rs);
+}
+````
+
 ### callback模式
 
 ````java
