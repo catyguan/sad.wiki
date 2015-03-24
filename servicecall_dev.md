@@ -17,7 +17,13 @@
 
 ##### 接口协议
 
+参数: a:int , b:int  
+响应: Data:int
+
 ##### 实现范例
+
+[GoLang](servicecall_add_go) [Java](servicecall_add_java)
+
 ### 事务场景
 ### 异步场景
 
