@@ -72,6 +72,8 @@ if(rs != null) {
 
 ### push模式
 
+当前http通信协议不支持该模式
+
 ````java
 Client cl = ...
 Address addr = ...
