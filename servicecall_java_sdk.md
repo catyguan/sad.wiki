@@ -40,6 +40,15 @@ SDK采用Maven进行包管理
 
 ## 通用开发说明
 
+### 调试信息
+
+可采用以下初次化代码设置输出调试信息到JDK的Logger体系
+````java
+Debuger.init(new JDKLogger("test"));
+````
+
+如果需要采用其他的调试信息输出方法，只需要实现bma.servicecall.core.ServiceCallLogger接口即可
+
 ## 客户端开发说明
 
 ## 服务端开发说明
