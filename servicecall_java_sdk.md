@@ -10,6 +10,33 @@ SDK采用Maven进行包管理
 - bma.servicecall-boot-1.0.0 -- 服务整合和启动的相关代码包  
  - 依赖core
  - 依赖spring-context
+- bma.servicecall-httpclient-1.0.0 -- HTTP通信协议的客户端代码包  
+ - 依赖core
+ - 依赖jackson
+ - 依赖httpcomponents-httpclient
+- bma.servicecall-httpserver-1.0.0 -- HTTP通信协议的服务端代码包  
+ - 依赖core
+ - 依赖boot
+ - 依赖jackson
+ - 依赖netty
+- bma.servicecall-sockclient-1.0.0 -- SOCKET通信协议的客户端代码包  
+ - 依赖core
+ - 依赖sockcore
+- bma.servicecall-sockcore-1.0.0 -- SOCKET通信协议的编码代码包  
+ - 依赖core
+- bma.servicecall-sockserver-1.0.0 -- SOCKET通信协议的编码代码包  
+ - 依赖core
+ - 依赖boot
+ - 依赖sockcore
+ - 依赖netty
+
+### 场景说明
+
+傻瓜式：可以直接使用bma.servicecall-all-1.0.0
+
+客户端：根据需要支持的不同通信协议，使用bma.servicecall-httpclient-1.0.0或bma.servicecall-sockclient-1.0.0
+
+服务端：根据部署支持的不同通信协议，使用bma.servicecall-httpserver-1.0.0或bma.servicecall-sockserver-1.0.0
 
 ## 通用开发说明
 
@@ -18,4 +45,3 @@ SDK采用Maven进行包管理
 ## 服务端开发说明
 
 ## 服务端部署说明
-
