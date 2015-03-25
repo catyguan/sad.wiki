@@ -34,6 +34,8 @@ SDK采用Maven进行包管理
 
 傻瓜式：可以直接使用bma.servicecall-all-1.0.0
 
+纯开发：不需要考虑实际部署的话，只需要使用bma.servicecall-core-1.0.0
+
 客户端：根据需要支持的不同通信协议，使用bma.servicecall-httpclient-1.0.0或bma.servicecall-sockclient-1.0.0
 
 服务端：根据部署支持的不同通信协议，使用bma.servicecall-httpserver-1.0.0或bma.servicecall-sockserver-1.0.0
