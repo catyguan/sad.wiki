@@ -51,6 +51,48 @@ Debuger.init(new JDKLogger("test"));
 
 ## 客户端开发说明
 
+构建Manager
+````java
+Manager m = new Manager();
+````
+Manager可以采用Singleton模式
+
+调用前新建Client对象
+````java
+Client cl = manager.createClient();
+try {
+    ...
+} finally {
+    cl.close();
+}
+````
+
+Client对象不建议重用
+
+调用时候构建地址对象Address，请求对象Request和上下文对象Context，设置参数和设置
+````java
+Address addr = new Address()
+addr.setType("http");
+addr.setApi("http://localhost:1080/test/hello");
+Request req = new Request();
+req.put("word", word);
+...
+Context ctx = new Context();
+...
+````
+
+调用，获取应答和响应数据
+````java
+Answer answer = cl.invoke(addr, req, ctx);
+answer.checkError();
+if (answer.isDone()) {
+    ValueMap rs = answer.sureResult();
+    ...
+}
+````
+
+特殊场景的处理流程，请查阅相关范例。 [事务](servicecall_login_java), [异步](servicecall_async_java)
+
 ## 服务端开发说明
 
 ## 服务端部署说明
