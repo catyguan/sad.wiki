@@ -97,4 +97,31 @@ if (answer.isDone()) {
 
 ## 服务端开发说明
 
+实现服务对象
+````java
+public class SMHello extends BaseSM {
+
+	@Override
+	public void execute(ServicePeer peer, Request reqest, Context context) {
+		...
+	}
+}
+````
+
+使用request和context获取参数和选项
+````java
+String word = req.getString("word");
+String who = context.getString("who");
+````
+
+构造Answer对象并使用peer进行响应
+````java
+Answer a = new Answer();
+a.setStatus(StatusConst.DONE);
+a.sureResult().put("Data", r);
+peer.writeAnswer(a, null);
+````
+
+特殊场景的处理流程，请查阅相关范例。 [事务](servicecall_login_java), [异步](servicecall_async_java)
+
 ## 服务端部署说明
