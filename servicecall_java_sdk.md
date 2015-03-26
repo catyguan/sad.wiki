@@ -99,7 +99,7 @@ if (answer.isDone()) {
 
 实现服务对象
 ````java
-public class SMHello extends BaseSM {
+public class SMHello implements ServiceMethod {
 
 	@Override
 	public void execute(ServicePeer peer, Request reqest, Context context) {
