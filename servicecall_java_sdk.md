@@ -89,6 +89,7 @@ Answer answer = cl.invoke(addr, req, ctx);
 answer.checkError();
 if (answer.isDone()) {
     ValueMap rs = answer.sureResult();
+    String data = rs.getString("Data");
     ...
 }
 ````
