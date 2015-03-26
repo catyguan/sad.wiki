@@ -96,6 +96,19 @@ if (answer.isDone()) {
 
 特殊场景的处理流程，请查阅相关范例。 [事务](servicecall_login_java), [异步](servicecall_async_java)
 
+### 客户端单元测试
+
+构造TestDriver并设置具体期望返回的Answer进行测试
+
+````java
+TestDriver driver = new TestDriver();
+driver.initDriver("http");
+Answer answer = new Answer();
+driver.setAnswer(answer);
+...
+cl.invoke(addr, req, ctx);
+````
+
 ## 服务端开发说明
 
 实现服务对象
