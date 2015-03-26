@@ -125,3 +125,48 @@ peer.writeAnswer(a, null);
 特殊场景的处理流程，请查阅相关范例。 [事务](servicecall_login_java), [异步](servicecall_async_java)
 
 ## 服务端部署说明
+
+### main方法启动
+
+````java
+ServiceMux mux = new ServiceMux();
+mux.setServiceMethod("test", "hello", new SMHello());
+...
+
+ServiceCallSocketServer server = new ServiceCallSocketServer();
+server.setServiceMux(mux);
+server.setPort(1080);
+server.setExecutors(10);
+server.startServer();
+try {
+	Thread.sleep(60 * 1000);
+} finally {
+	server.stopServer();
+}
+````
+
+### Spring方式启动
+
+spring的配置xml
+````xml
+<bean id="serviceCallMux" class="bma.servicecall.core.ServiceMux">
+	<property name="serviceMethods">
+		<map>
+			<entry key="test:hello" value-ref="SMHello" />
+		</map>
+	</property>
+</bean>
+...
+<bean id="server" class="bma.servicecall.sockserver.ServiceCallSocketServer"
+		destroy-method="close">
+	<property name="port" value="1080" />
+	<property name="executors" value="10" />
+	<property name="serviceMux" ref="serviceCallMux" />
+</bean>	
+...
+<bean id="booter" class="bma.servicecall.boot.SimpleServerBooter">
+	<property name="main" ref="server"/>
+</bean>
+````
+
+使用boot包的bma.servicecall.boot.ServerBoot对象启动
