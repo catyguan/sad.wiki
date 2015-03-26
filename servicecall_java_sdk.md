@@ -104,7 +104,7 @@ if (answer.isDone()) {
 TestDriver driver = new TestDriver();
 driver.initDriver("http");
 Answer answer = new Answer();
-driver.setAnswer(answer);
+driver.addAnswer(answer);
 ...
 cl.invoke(addr, req, ctx);
 ````
