@@ -6,7 +6,7 @@ SDK采用Maven进行包管理
 
 ### 说明、版本及依赖
 
-- bma.servicecall-core-1.0.0 -- 公用代码包。无其他包的依赖
+- bma.servicecall-core-1.0.0 -- 业务核心代码包。无其他包的依赖
 - bma.servicecall-boot-1.0.0 -- 服务整合和启动的相关代码包  
  - 依赖core
  - 依赖spring-context
