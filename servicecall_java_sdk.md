@@ -32,7 +32,7 @@ SDK采用Maven进行包管理
 
 ### 场景说明
 
-傻瓜式：可以直接使用bma.servicecall-all-1.0.0
+傻瓜式：可以直接使用bma.servicecall-all-1.0.0，包含全部包
 
 纯开发：不需要考虑实际部署的话，只需要使用bma.servicecall-core-1.0.0
 
