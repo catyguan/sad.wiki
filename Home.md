@@ -16,7 +16,7 @@ S@D是Services At Docker的缩写，意思是基于Docker的服务组件架构�
 * 基于Docker的轻量级虚拟机技术
 * 统一标准的服务接口
 * 常用集群中间件
-* 可视化管理界面
+* 基于Kubernetes的容器集群管理系统
 
 # S@D说明
 
